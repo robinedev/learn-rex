@@ -1,22 +1,54 @@
 # Rex, from the ground up
 
-Learn the Rex terminal one small step at a time, so you understand what each command does instead of copying it and hoping. By the end you'll have one tidy workspace per project, a layout you can rebuild in seconds, and a few habits that keep your AI assistant from chewing through tokens on work you can do yourself.
+A beginner tutorial for the Rex terminal, written with neurodivergent learners in mind. If you have ADHD, are autistic, are dyslexic, or simply learn best when things are predictable and broken into small pieces, this guide is built for the way you think, and it works for everyone else too.
 
-This tutorial is written for people who are new to programming. Every lesson follows the same shape (what you'll learn, why it matters, the steps, and a quick check), so you always know where you are and what comes next. It's also meant to keep growing, so if you spot something missing, [jump in and add it](#help-this-tutorial-grow).
+You'll learn what each command does and why, instead of copying it and hoping. By the end you'll have one tidy workspace per project, a layout you can rebuild in seconds, and a few habits that keep your AI assistant from using up tokens on jobs you can do yourself.
 
 **Rex version used:** 1.0.1 on macOS. Commands come from the [official Rex docs](https://www.superlogical.com/rex/docs) and from `rex --help`.
+
+## How this guide works
+
+I kept the same pattern all the way through, so you never have to work out how a new section is organized:
+
+| Every lesson has | What it tells you |
+| --- | --- |
+| **Time** | Roughly how long it takes, so you can decide if now is a good moment |
+| **You'll learn** | The one skill the lesson teaches |
+| **Why it matters** | The real problem it solves for you |
+| **Steps** | Numbered actions, one thing per step |
+| **You're done when** | A clear finish line, so you know when to stop |
+
+A few promises:
+
+- **Language is literal.** When I say "press Cmd+D," I mean exactly that. There are no hidden meanings or idioms to decode.
+- **Every lesson is a safe stopping point.** You can close this page after any lesson and pick up later without losing anything.
+- **Nothing here can break your computer.** The worst case is a pane you didn't mean to close, and Cmd+Shift+T reopens it.
+- **Skipping is fine.** Lessons 1 and 2 are the core. Everything after that is optional and can be done in any order.
+
+## Start here if you only have 5 minutes
+
+If you read nothing else, these three shortcuts cover most of what Rex gives you:
+
+| Press | What happens |
+| --- | --- |
+| Cmd+K | Switch between projects |
+| Cmd+D | Split the screen so you can see two things at once |
+| Cmd+Shift+T | Undo closing something |
+
+Come back for the lessons when you're ready.
 
 ## Contents
 
 - [What Rex is](#what-rex-is)
 - [The mental model](#the-mental-model)
 - [Before you start](#before-you-start)
-- [Lesson 1: one session per project](#lesson-1-one-session-per-project)
-- [Lesson 2: tabs and panes](#lesson-2-tabs-and-panes)
+- [Lesson 1: one session per project](#lesson-1-one-session-per-project) (core)
+- [Lesson 2: tabs and panes](#lesson-2-tabs-and-panes) (core)
 - [Lesson 3: running programs](#lesson-3-running-programs)
 - [Lesson 4: finding your way around](#lesson-4-finding-your-way-around)
 - [Lesson 5: your config file](#lesson-5-your-config-file)
 - [Lesson 6: working with an AI assistant](#lesson-6-working-with-an-ai-assistant)
+- [Rex features that help with focus and switching tasks](#rex-features-that-help-with-focus-and-switching-tasks)
 - [How Rex speeds up your day](#how-rex-speeds-up-your-day)
 - [How Rex saves AI tokens](#how-rex-saves-ai-tokens)
 - [A daily routine](#a-daily-routine)
@@ -27,24 +59,24 @@ This tutorial is written for people who are new to programming. Every lesson fol
 
 ## What Rex is
 
-Rex is a terminal app with a built-in organizer, so all the windows you'd normally juggle for a project live in one named workspace that keeps running even after you close the app. If you've ever lost track of which window had your server in it, or reopened your laptop to find everything gone, that's the problem Rex is built to fix.
+Rex is a terminal app that groups all the windows for one project into a single named workspace. That workspace keeps running even after you close the app.
 
-It helps with three everyday headaches:
+It solves three common problems:
 
-| Headache | What Rex does about it |
+| Problem | What Rex does about it |
 | --- | --- |
-| Too many terminal windows | Groups your editor, server, tests, and git into one workspace with tabs and side-by-side panes |
-| Losing work when you close things | Keeps programs running on the Rex server, so reopening the app puts you back where you left off |
-| Setting up the same layout over and over | Gives every action a `rex` command, so a script (or an assistant) can rebuild your layout in one go |
+| Too many terminal windows open at once | Puts your editor, server, tests, and git into one workspace, using tabs and side-by-side panes |
+| Losing your place when you close things or step away | Keeps programs running, so reopening the app shows everything exactly where you left it |
+| Setting up the same layout every day | Gives every action a `rex` command, so a script or an assistant can build your layout in one step |
 
 ## The mental model
 
-Everything in Rex is one of three things, and each one sits inside the next. Get this picture into your head first and the rest of the tutorial will feel obvious.
+Everything in Rex is one of three things, and each one sits inside the next one.
 
 ```
 Session: blog                 one per project
 ├── Tab 1: Code               one per job
-│   ├── Pane: editor (nvim)   things you want side by side
+│   ├── Pane: editor (nvim)   things you want to see side by side
 │   └── Pane: shell (zsh)
 ├── Tab 2: Run
 │   └── Pane: server (npm run dev)
@@ -52,38 +84,46 @@ Session: blog                 one per project
     └── Pane: git status
 ```
 
-| Rex word | Think of it as | In `rex` commands it's called |
+| Rex word | What it is | What `rex` commands call it |
 | --- | --- | --- |
-| Session | A project's whole desk | session |
-| Tab | One job on that desk | window |
-| Pane | A sheet of paper on that job, next to others | block |
+| Session | Everything for one project | session |
+| Tab | One job inside that project | window |
+| Pane | One terminal inside a tab, next to others | block |
 
-That last column trips up nearly everyone at first: the app says "tab" and "pane," while the commands say `window` and `block`. They're the same things wearing different name tags.
+One thing to remember: the app uses the words "tab" and "pane," but the commands use `window` and `block`. They mean the same things. This is the most common source of confusion, so it's worth noticing now.
 
 ## Before you start
 
-You need Rex installed and open. Installation steps live in the [official install guide](https://www.superlogical.com/rex/docs/installation), so follow that rather than a copy here that could go stale.
+**Time:** about 5 minutes
 
-Then open a Rex terminal and run these three commands:
+**You'll learn:** how to check that Rex works and see where you are.
 
-```sh
-rex version   # which Rex you have
-rex whoami    # your current session, tab, and pane
-rex ls        # every session Rex is keeping for you
-```
+**Why it matters:** knowing where you are before you change anything takes away a lot of guesswork.
 
-Two habits will save you hours over the coming weeks:
+1. Install Rex by following the [official install guide](https://www.superlogical.com/rex/docs/installation).
+2. Open Rex.
+3. Run these three commands, one at a time:
 
-- **Ask for help early.** `rex split --help` lists every option for `split`, and the same works for any command. Reading help output is a normal part of programming, not a sign you're stuck.
-- **Add `--json` when you need exact details.** Most commands print the full IDs of what they created when you pass `--json`, and you'll want those IDs from Lesson 4 onward.
+   ```sh
+   rex version   # shows which Rex you have
+   rex whoami    # shows your current session, tab, and pane
+   rex ls        # lists every session Rex is keeping for you
+   ```
 
-**Check yourself:** can you say, out loud, which session you're in right now? If not, run `rex whoami` again and read the first line.
+Two habits worth building from the start:
+
+- **Use `--help` whenever you're unsure.** For example, `rex split --help` lists every option for `split`. Looking things up is a normal part of programming, and nobody memorizes everything.
+- **Add `--json` when you need exact details.** Most commands then print the full ID of what they created. You'll need IDs from Lesson 4 onward.
+
+**You're done when:** `rex whoami` prints your session name and you can find that same name in the `rex ls` list.
 
 ## Lesson 1: one session per project
 
-**What you'll learn:** how to create, switch, rename, and close sessions.
+**Time:** about 10 minutes
 
-**Why it matters:** a session holds everything for a single piece of work, so switching projects turns into one keypress instead of a hunt through windows.
+**You'll learn:** how to create, switch, rename, and close sessions.
+
+**Why it matters:** each project gets its own space, so moving between projects takes one keypress and you don't have to search through windows.
 
 1. Create a session that starts inside your project folder:
 
@@ -91,9 +131,9 @@ Two habits will save you hours over the coming weeks:
    rex new practice -c ~/code/practice
    ```
 
-   The `-c` flag means "start in this folder." Leave it off and every new terminal opens in your home folder, which means typing `cd` over and over.
+   `-c` means "start in this folder." Without it, every new terminal opens in your home folder, and you'd need to type `cd` each time.
 
-2. List your sessions to see the new one:
+2. List your sessions and find `practice`:
 
    ```sh
    rex ls
@@ -105,23 +145,25 @@ Two habits will save you hours over the coming weeks:
    rex session rename practice-run
    ```
 
-4. In the app, press **Cmd+K** to bring up the session picker and hop between sessions.
+4. In the app, press **Cmd+K**. This opens the session picker. Choose a session to switch to it.
 
-5. When a project wraps up, close its session. This shuts every tab and pane inside it, so glance over it first to make sure nothing important is still running:
+5. Close the session when you no longer need it. This closes every tab and pane inside it, so check nothing important is running first:
 
    ```sh
    rex kill practice-run
    ```
 
-**Check yourself:** create a session, find it with `rex ls`, switch to it with Cmd+K, and close it again.
+**You're done when:** you've created a session, found it with `rex ls`, switched to it with Cmd+K, and closed it.
 
 ## Lesson 2: tabs and panes
 
-**What you'll learn:** how to lay out a workspace with the keyboard and with commands.
+**Time:** about 15 minutes
 
-**Why it matters:** seeing your code and its output at the same moment is the single biggest speed-up for a beginner, because you stop flipping between windows to check whether something worked.
+**You'll learn:** how to arrange a workspace, with the keyboard and with commands.
 
-Learn these shortcuts first, since you'll press them dozens of times a day:
+**Why it matters:** seeing your code and its result at the same time means you stop switching windows to check whether something worked, and you hold less in your head at once.
+
+Learn these shortcuts first. You'll use them many times a day:
 
 | Action | Shortcut |
 | --- | --- |
@@ -131,107 +173,121 @@ Learn these shortcuts first, since you'll press them dozens of times a day:
 | Split the pane to the right | Cmd+D |
 | Split the pane below | Cmd+Shift+D |
 | Move between panes | Cmd+Option+arrow keys |
-| Make a pane fill the tab, and back | Cmd+Shift+Enter |
+| Make one pane fill the tab, and back | Cmd+Shift+Enter |
 | Close the pane | Cmd+W |
 | Reopen what you closed | Cmd+Shift+T |
 
-The same moves from the command line, handy once you start writing scripts:
+The same actions as commands, useful later when you write scripts:
 
 ```sh
 rex window new Server       # new tab named "Server"
 rex split --split=below     # new pane under the current one
-rex split --ratio 30        # new pane taking 30% of the space
-rex focus 2                 # jump to tab 2
+rex split --ratio 30        # new pane that takes 30% of the space
+rex focus 2                 # go to tab 2
 ```
 
-A layout that suits most beginner projects:
+A layout that works for most beginner projects:
 
-- **Tab 1, Code:** your editor on the left and a shell on the right for quick commands
-- **Tab 2, Run:** the app or server you're building, one keypress away
-- **Tab 3, Git:** a home for saving and reviewing your changes
+- **Tab 1, Code:** your editor on the left, a shell on the right for quick commands
+- **Tab 2, Run:** the app or server you're building
+- **Tab 3, Git:** for saving and reviewing your changes
 
-**Check yourself:** press Cmd+D, then Cmd+Shift+D in the new pane. Move around with Cmd+Option+arrows, zoom one pane with Cmd+Shift+Enter, and press it again to bring the layout back.
+Keeping the same layout in every project means your hands learn where things are, and you spend less effort finding them.
+
+1. Press Cmd+D to split the screen.
+2. In the new pane, press Cmd+Shift+D to split it again.
+3. Move between the panes with Cmd+Option+arrow keys.
+4. Press Cmd+Shift+Enter to make one pane fill the tab.
+5. Press Cmd+Shift+Enter again to bring the layout back.
+
+**You're done when:** you can split, move between, zoom, and close panes without looking at the table.
 
 ## Lesson 3: running programs
 
-**What you'll learn:** how to open a pane that runs a program straight away.
+**Time:** about 15 minutes
 
-**Why it matters:** instead of opening a pane and then typing into it, one command does both, and the pane gets named after the program so you can spot it later.
+**You'll learn:** how to open a pane that runs a program straight away.
 
-Everything after `--` is the program you want to run. Rex's own options always go before it.
+**Why it matters:** one command opens the pane and starts the program, and the pane is named after the program so you can find it later.
+
+The rule: Rex's own options go first, then `--`, then the program you want to run.
 
 ```sh
 rex run -- top                          # new tab running top
-rex split --focus=false -- top          # pane on the right, your cursor stays put
+rex split --focus=false -- top          # pane on the right, your cursor stays where it is
 rex run -c ~/code/practice -- npm test  # run inside a specific folder
 ```
 
-Three options clear up most of the surprises you'll hit:
+Three options solve most of the surprises:
 
-| Option | What it does | Reach for it when |
+| Option | What it does | Use it when |
 | --- | --- | --- |
-| `--keep-open` | Leaves the pane on screen after the program ends | You want to read test results or a one-off command's output |
-| `--wait` | Makes `rex` wait for the program and report whether it succeeded | You're writing a script that needs to know pass or fail |
-| `--focus=false` | Opens the pane without moving your cursor there | The program runs in the background while you keep typing |
+| `--keep-open` | Keeps the pane on screen after the program ends | You want to read test results or a short command's output |
+| `--wait` | Waits for the program and reports whether it succeeded | A script needs to know if something passed or failed |
+| `--focus=false` | Opens the pane without moving your cursor there | You want to keep typing where you are |
 
-Put together:
+All three together:
 
 ```sh
 rex run --label Tests --keep-open --focus=false -- npm test
 ```
 
-> Don't start a development server with `--keep-open`. Open a normal shell tab and type the start command there instead, so that when the server crashes or you stop it with Ctrl+C, your prompt comes back and you can start it again.
+> Don't start a development server with `--keep-open`. Open a normal shell tab and type the start command there instead. Then, if the server stops or you press Ctrl+C, you get your prompt back and can start it again.
 
-If you need shell symbols like `&&` or `|`, wrap the whole thing in `sh -c`, and put `exec` before the last command so the tab is named after your program rather than `sh`:
+If you need shell symbols like `&&` or `|`, put the whole command inside `sh -c '...'`. Put `exec` before the last command so the tab shows your program's name instead of `sh`:
 
 ```sh
 rex run -- sh -c 'npm install && exec npm start'
 ```
 
-**Check yourself:** run `rex run --keep-open -- ls -la` and read the result. Then run it again without `--keep-open` and notice the difference.
+**You're done when:** you've run `rex run --keep-open -- ls -la`, read the result, then run it without `--keep-open` and seen the pane close on its own.
 
 ## Lesson 4: finding your way around
 
-**What you'll learn:** how to find anything quickly, and how to read or control a pane without switching to it.
+**Time:** about 15 minutes
 
-**Why it matters:** once a workspace grows past a few panes, finding things fast matters more than building them fast.
+**You'll learn:** how to find anything quickly, and how to read or control a pane without switching to it.
+
+**Why it matters:** when a workspace has many panes, being able to find things fast matters more than building them fast.
 
 Three shortcuts do most of the finding:
 
 | Action | Shortcut |
 | --- | --- |
-| Search every action Rex offers | Cmd+Shift+P (command palette) |
-| Jump to any pane, tab, or session by name | Cmd+P (go to anything) |
-| Scroll back and select text with the keyboard | Cmd+Shift+C (copy mode, Esc to leave) |
+| Search every action Rex has | Cmd+Shift+P (command palette) |
+| Go to any pane, tab, or session by typing its name | Cmd+P |
+| Scroll back and select text with the keyboard | Cmd+Shift+C (copy mode; press Esc to leave) |
 
-Forgot a shortcut? Open the command palette and type what you're after, such as "split" or "rename." It shows the shortcut beside each action, so you pick them up as you go.
+You don't need to memorize shortcuts. Open the command palette, type what you want (for example "split" or "rename"), and it shows the shortcut next to each action. You'll learn them by using them.
 
-From the command line you can look into, and steer, a pane that isn't in front of you. Every pane has an ID, which you can find with `rex block ls`.
+You can also read and control a pane that isn't in front of you. Every pane has an ID, which `rex block ls` shows you.
 
 ```sh
 rex block ls                        # list panes and their IDs
 rex capture -b <pane-id> --trim     # print what's on that pane's screen
 rex send -b <pane-id> 'npm test'    # type text into it
-rex send-key -b <pane-id> enter     # press Enter there
+rex send-key -b <pane-id> enter     # press Enter in it
 rex send-key -b <pane-id> ctrl+c    # stop whatever it's running
-rex zoom <pane-id>                  # fill the tab, run again to restore
+rex zoom <pane-id>                  # make it fill the tab; run again to undo
 rex block close <pane-id>           # close it
 ```
 
-**Check yourself:** start `top` in a background pane, read it with `rex capture`, then stop it with `rex send-key ... ctrl+c`.
+**You're done when:** you've started `top` in a background pane, read it with `rex capture`, and stopped it with `rex send-key -b <pane-id> ctrl+c`.
 
 ## Lesson 5: your config file
 
-**What you'll learn:** how to add your own keyboard shortcuts.
+**Time:** about 15 minutes
 
-**Why it matters:** Rex works fine with no configuration at all, so this lesson is about fixing the one or two defaults that bug you, not about tweaking for its own sake.
+**You'll learn:** how to add your own keyboard shortcuts.
 
-Your config lives at `~/.config/rex/init.lua`. It's written in Lua, but you only need one pattern to start: `rex.bind("<key>", "<action>")`.
+**Why it matters:** if a default shortcut doesn't fit how your hands or brain work, you can change it. Rex works without any configuration, so only change what bothers you.
+
+Your config file is `~/.config/rex/init.lua`. It's written in a language called Lua, but you only need one pattern: `rex.bind("<key>", "<action>")`.
 
 ```lua
 -- ~/.config/rex/init.lua
 
--- Cmd+E zooms the current pane, and back
+-- Cmd+E makes the current pane fill the tab, and back
 rex.bind("cmd+e", "pane.zoom")
 
 -- Ctrl+Option+arrows resize panes
@@ -239,79 +295,103 @@ rex.bind("ctrl+alt+left", "pane.resize", { direction = "left" })
 rex.bind("ctrl+alt+right", "pane.resize", { direction = "right" })
 ```
 
-After every change, check it and load it:
+After every change, run these three commands:
 
 ```sh
 rex config check    # finds mistakes without changing anything
-rex config reload   # applies the file, since Rex doesn't watch it on its own
+rex config reload   # applies the file (Rex doesn't do this on its own)
 rex keymap          # shows what each key does now
 ```
 
-To find action names, look in the command palette or run `rex client ls` to get your app's label, then `rex -C <label> actions`. A shortcut set in the app's **Change Shortcut…** command wins over the file, so if a binding seems to do nothing, check there first.
+To find action names, search the command palette, or run `rex client ls` to get your app's label and then `rex -C <label> actions`. A shortcut set inside the app with **Change Shortcut…** takes priority over the file, so if a binding does nothing, check there first.
 
-Change one thing at a time, run `rex config check`, and try it before adding the next. If you break the file, Rex keeps your last working settings, so nothing is lost.
+Change one thing at a time, then run `rex config check`, then try it. If the file has a mistake, Rex keeps using your last working settings, so you can't lock yourself out.
 
 For more, see the docs on [keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts) and [custom actions](https://www.superlogical.com/rex/docs/customize/actions).
 
+**You're done when:** you've added one shortcut, `rex config check` shows no errors, and the shortcut works.
+
 ## Lesson 6: working with an AI assistant
 
-**What you'll learn:** how an AI coding assistant can drive Rex, and why you should still know the commands yourself.
+**Time:** about 10 minutes
 
-**Why it matters:** an assistant can build a layout in seconds, but if you don't understand what it ran, you can't fix it when it goes sideways, and you end up paying for help with jobs you could do in one keystroke.
+**You'll learn:** how an AI coding assistant can control Rex, and why you should still understand the commands.
 
-Rex ships with a [built-in agent skill](https://www.superlogical.com/rex/docs/automate/agent-skill) that teaches assistants such as Claude Code or Codex to open tabs, split panes, and read a terminal's screen with the same `rex` commands you've learned here. Install it from the app's command palette with **Install Rex for Agents**, or with `rex skill`.
+**Why it matters:** an assistant can build a layout for you, but if you don't understand what it ran, you can't fix it when something goes wrong, and you pay for help with jobs that take you one keystroke.
 
-Requests that work well in plain words:
+Rex includes a [built-in agent skill](https://www.superlogical.com/rex/docs/automate/agent-skill) that teaches assistants such as Claude Code or Codex to open tabs, split panes, and read a terminal's screen with the same `rex` commands from this guide. Install it from the command palette with **Install Rex for Agents**, or run `rex skill`.
+
+Requests you can make in plain words:
 
 - "Open a tab with my git diff."
 - "Put nvim on the left and a shell on the right, 30% wide."
 - "Run the tests in a background tab and tell me what failed."
 - "What's the error in the Server tab?"
 
-Read each command the assistant runs before you approve it. After a week or so you'll recognize most of them, and that's the point where you start saving real time and money.
+Read each command the assistant runs before you approve it. After a week or so you'll recognize most of them.
+
+**You're done when:** you've asked an assistant to build your layout and you can explain what each command it ran does.
+
+## Rex features that help with focus and switching tasks
+
+These come from the Rex for Mac app. Each one targets a specific difficulty that many neurodivergent people deal with every day.
+
+| If this is hard for you | Rex feature | How to use it |
+| --- | --- | --- |
+| Getting back into a task after an interruption | Sessions keep running and restore exactly as you left them | Press Cmd+K and choose the project |
+| Remembering where you were going to come back to | **Mark as Unread** puts a dot on a tab or pane | Press Cmd+Option+U |
+| Too much on screen at once | **Zoom Pane** hides everything except one pane | Press Cmd+Shift+Enter, and again to restore |
+| Worrying about closing the wrong thing | **Undo Close** reopens the last pane you closed | Press Cmd+Shift+T, and repeat for earlier ones |
+| Notifications pulling your attention away | **Mute Tab** silences a tab's alerts | Search "Mute Tab" in the command palette |
+| Remembering shortcuts | **Command palette** lets you search by name | Press Cmd+Shift+P and type what you want |
+| Finding one thing among many | **Go to Anything** jumps by name | Press Cmd+P and type part of the name |
 
 ## How Rex speeds up your day
 
-| Before Rex | With Rex |
+| Without Rex | With Rex |
 | --- | --- |
-| Reopen and rearrange windows every morning | Press Cmd+K, pick the project, and everything is where you left it |
-| Hunt through windows for the one running your server | Cmd+2 for the Run tab, or Cmd+P and type "server" |
-| Stop what you're doing to watch tests finish | Run them with `--focus=false --keep-open` and check the tab when you're ready |
-| Retype the same setup for every project | Save it as a [custom action](https://www.superlogical.com/rex/docs/customize/actions) and run it with one key |
-| Lose a long-running job when the laptop sleeps or the app closes | The Rex server keeps it running, so you reopen the app and carry on |
+| Reopening and arranging windows every morning | Press Cmd+K, choose the project, and everything is where you left it |
+| Searching for the window that's running your server | Press Cmd+2 for the Run tab, or Cmd+P and type "server" |
+| Waiting and watching while tests run | Run them with `--focus=false --keep-open` and check the tab when you're ready |
+| Typing the same setup for every project | Save it as a [custom action](https://www.superlogical.com/rex/docs/customize/actions) and run it with one key |
+| Losing a long job when the laptop sleeps or the app closes | The Rex server keeps it running, so you reopen the app and continue |
 
 ## How Rex saves AI tokens
 
-AI assistants charge by the amount of text that goes in and out, so anything that trims what you paste, or what the assistant has to read, lowers the bill. Rex helps in a handful of concrete ways. I haven't measured exact savings, so treat these as habits rather than promises.
+AI assistants charge for the amount of text that goes in and out. Anything that reduces what you paste, or what the assistant has to read, lowers the cost. I haven't measured exact savings, so treat these as habits rather than guarantees.
 
-- **Send the tail, not the whole log.** Instead of pasting an entire terminal into a chat, grab only the end: `rex capture -b <pane-id> --trim | tail -n 40`. Forty lines of an error cost far less to read than thousands of lines of scrollback.
-- **Check a pane instead of re-running the job.** Builds, servers, and test runs keep going in their own panes, so an assistant can read what's already on screen rather than running the command again and pulling a whole fresh batch of output into its context.
-- **Ask for pass or fail, not the full story.** `rex run --wait` hands back the program's exit status, so a script or an assistant can learn whether tests passed without reading every line they printed.
-- **Do the small stuff yourself.** Splitting a pane, switching tabs, or zooming takes one shortcut. Each prompt to an assistant sends context back and forth, so skipping the prompt for one-keystroke jobs adds up over a day.
-- **Understand what you approve.** When you know what `rex split --focus=false -- npm test` means, you catch a wrong command before it runs, instead of spending another few prompts untangling the result.
+- **Send the end of the output, not all of it.** Instead of pasting a whole terminal into a chat, copy only the last part: `rex capture -b <pane-id> --trim | tail -n 40`. Forty lines of an error cost much less to read than thousands of lines of history.
+- **Read a pane instead of running the job again.** Builds, servers, and tests keep running in their own panes, so an assistant can read what's already on screen instead of running the command again and reading a whole new batch of output.
+- **Ask for pass or fail, not the full output.** `rex run --wait` returns the program's exit status, so a script or an assistant can find out whether tests passed without reading every line.
+- **Do small actions yourself.** Splitting a pane or switching tabs takes one shortcut. Every request to an assistant sends text back and forth, so doing one-keystroke jobs yourself adds up over a day.
+- **Understand what you approve.** When you know what `rex split --focus=false -- npm test` means, you can spot a wrong command before it runs, instead of spending more requests fixing the result.
 
 ## A daily routine
 
-1. **Start of the day:** press Cmd+K and pick the project's session. If it doesn't exist yet, create it with `rex new <project> -c <folder>`.
-2. **First time only:** build the Code, Run, and Git tabs. Rex holds on to them, so tomorrow you skip this step.
-3. **While working:** stay in Code, peek at Run with Cmd+2, and hop back with Cmd+1.
-4. **Need focus?** Zoom the editor pane with Cmd+Shift+Enter.
-5. **Running tests:** `rex run --label Tests --keep-open --focus=false -- <test command>`, then keep coding while they finish.
-6. **Switching projects:** Cmd+K. Leave everything open, since the other session waits exactly as you left it.
-7. **Project finished:** `rex kill <project>` to tidy up.
+A fixed routine means fewer decisions at the start of the day. Change the details to fit your project.
+
+1. **Start of the day:** press Cmd+K and choose the project's session. If it doesn't exist yet, create it with `rex new <project> -c <folder>`.
+2. **First time only:** create the Code, Run, and Git tabs. Rex keeps them, so you don't repeat this tomorrow.
+3. **While working:** stay in Code. Press Cmd+2 to check Run, and Cmd+1 to come back.
+4. **When you need to focus:** press Cmd+Shift+Enter to make the editor fill the screen.
+5. **Before a break:** press Cmd+Option+U on the pane you want to come back to, so it's marked when you return.
+6. **Running tests:** `rex run --label Tests --keep-open --focus=false -- <test command>`, and keep working while they run.
+7. **Switching projects:** press Cmd+K. You don't need to close anything, because the other session stays exactly as it was.
+8. **Project finished:** run `rex kill <project>`.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
 | The pane closed before you could read the output | Add `--keep-open` to `rex run` or `rex split` |
-| Rex options got passed to your program and it failed | Put Rex options before `--`: `rex run --keep-open -- npm test` |
-| A server pane froze after it stopped, and you can't restart it | Start servers from a normal shell tab, not with `--keep-open` |
+| Rex options were passed to your program and it failed | Put Rex options before `--`: `rex run --keep-open -- npm test` |
+| A server pane stopped responding after the server ended | Start servers from a normal shell tab, not with `--keep-open` |
 | A new terminal opened in your home folder | Add `-c <project folder>` |
-| `&&` or `\|` after `--` didn't work | Wrap the command in `sh -c '...'` |
-| Your edit to `init.lua` did nothing | Run `rex config reload`, then check the app's **Change Shortcut…** list for a clash |
+| `&&` or `\|` after `--` didn't work | Put the command inside `sh -c '...'` |
+| Your change to `init.lua` did nothing | Run `rex config reload`, then check the app's **Change Shortcut…** list for the same key |
 | `rex send` typed into the wrong program | Send to another pane's ID, never your own |
-| You're not sure where you are | Run `rex whoami` |
+| You closed something by accident | Press Cmd+Shift+T |
+| You don't know where you are | Run `rex whoami` |
 
 ## Cheat sheet
 
@@ -329,40 +409,42 @@ AI assistants charge by the amount of text that goes in and out, so anything tha
 | Zoom a pane | Cmd+Shift+Enter | `rex zoom <pane-id>` |
 | Close a pane | Cmd+W | `rex block close <pane-id>` |
 | Reopen a closed pane | Cmd+Shift+T | |
+| Mark to come back to | Cmd+Option+U | |
 | Run a program in a new tab | | `rex run -- <program>` |
 | Read a pane's output | | `rex capture -b <pane-id> --trim` |
 | Find any action | Cmd+Shift+P | `rex -C <app label> actions` |
-| Jump to anything | Cmd+P | |
+| Go to anything | Cmd+P | |
 | Copy mode | Cmd+Shift+C | |
 | Reload config | | `rex config reload` |
 | Help for a command | | `rex <command> --help` |
 
 ## Practice exercises
 
-Try one a day. None of them take more than ten minutes.
+One a day is plenty. Each takes about 10 minutes or less, and you can tick them off as you go.
 
 - [ ] Create a `practice` session, find it with `rex ls`, and close it with `rex kill`.
 - [ ] Build the Code, Run, and Git layout using only the keyboard.
-- [ ] Rebuild that layout using only `rex` commands.
+- [ ] Build the same layout using only `rex` commands.
 - [ ] Run `rex run --keep-open -- ls -la`, then run it without `--keep-open` and compare.
 - [ ] Start `top` in a background pane, read it with `rex capture`, and stop it with `rex send-key`.
 - [ ] Add one shortcut to `init.lua`, check it, reload it, and use it.
-- [ ] Ask an assistant to set up your layout, and read every command it runs before approving it.
+- [ ] Ask an assistant to build your layout, and read every command before approving it.
 
-Once these feel easy, good next stops are [custom actions](https://www.superlogical.com/rex/docs/customize/actions), which turn your whole layout into one key, and [remote access](https://www.superlogical.com/rex/docs/linux/remote-access) for running work on another machine.
+When these feel easy, two good next topics are [custom actions](https://www.superlogical.com/rex/docs/customize/actions), which build your whole layout with one key, and [remote access](https://www.superlogical.com/rex/docs/linux/remote-access), for running work on another computer.
 
 ## Help this tutorial grow
 
-I started this as the guide I wish I'd had on day one, and I'd love for it to keep growing with other people's ideas too. If you've found a shortcut that changed your day, a layout that works for your projects, a mistake that cost you an afternoon, or a lesson that should exist but doesn't yet, please add it.
+I made this the guide I wish I'd had on my first day, and I'd love for it to keep growing with other people's ideas. If something helped you, confused you, or is missing, please add it.
 
-A few things that would make great additions:
+Additions that would help most:
 
-- Layouts and custom actions for specific kinds of projects, like web apps, data notebooks, or school assignments
-- Fixes for problems you ran into that aren't in the troubleshooting table yet
-- Lessons on the parts this tutorial doesn't cover, such as remote hosts, port forwarding, or Lua scripts
-- Clearer wording anywhere a step felt confusing the first time you read it
+- Layouts and custom actions for specific kinds of projects, such as web apps, data notebooks, or school assignments
+- Fixes for problems you hit that aren't in the troubleshooting table yet
+- Lessons on topics this guide doesn't cover yet, such as remote hosts, port forwarding, or Lua scripts
+- Clearer wording anywhere a step was confusing the first time you read it
+- Tips from your own experience of learning to code as a neurodivergent person
 
-Open an issue to suggest something, or send a pull request if you'd like to write it yourself. Small fixes are every bit as welcome as whole new lessons, and there's no such thing as a question too basic to ask here.
+Open an issue to suggest something, or send a pull request if you'd like to write it yourself. Small fixes are as welcome as whole new lessons, and no question is too basic.
 
 ## Credits
 
